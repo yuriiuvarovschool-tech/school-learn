@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практична робота № 2 — Навчання з нуля: створення веб-сторінки</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.58;
+      color: #1f2937;
+      background-color: #f3f4f6;
+      margin: 0;
+      padding: 24px 16px;
+    }
+    .page {
+      max-width: 840px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 36px 42px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+    h1 {
+      font-size: 22px;
+      color: #111827;
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+    h2 {
+      font-size: 16px;
+      color: #1e40af;
+      margin-top: 24px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    p {
+      margin: 6px 0 12px;
+    }
+    .meta-box {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+      font-size: 14.5px;
+    }
+    .info-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+    .tip-box {
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    ul, ol {
+      margin: 6px 0 14px;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .step-item {
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+    .step-item:last-child {
+      border-bottom: none;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 14.5px;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #f3f4f6;
+      font-weight: 600;
+      width: 28%;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background-color: #f1f5f9;
+      color: #b91c1c;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.92em;
+    }
+    pre {
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13.5px;
+      line-height: 1.48;
+      margin: 8px 0 16px;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+    .code-label {
+      font-weight: 600;
+      font-size: 14px;
+      margin-top: 12px;
+      color: #374151;
+    }
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .page {
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      pre {
+        background-color: #f8fafc !important;
+        color: #111827 !important;
+        border: 1px solid #cbd5e1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Практична робота № 2. Навчання з нуля: створення та оформлення веб-сторінки</h1>
+
+    <div class="meta-box">
+         <p style="margin-bottom:0;"><strong>Формат роботи:</strong> можна виконувати без встановлення програм — у браузері на смартфоні, планшеті чи ПК через онлайн-редактор (<strong>CodePen</strong>, <strong>OneCompiler HTML/CSS</strong> або <strong>W3Schools Tryit Editor</strong>).</p>
+    </div>
+
+    <h2>Що таке тег і як він працює (простими словами)</h2>
+    <div class="info-box">
+      <ul style="margin:0;">
+        <li><strong>HTML</strong> — це мова розмітки. Вона не є «складним програмуванням»: ми просто беремо звичайний текст і «підписуємо» кожен шматок, щоб браузер розумів, що це — заголовок, що — абзац, а що — список.</li>
+        <li><strong>Тег</strong> — це мітка в кутових дужках (наприклад, <code>&lt;p&gt;</code>). Уяви, що ти клеїш на коробку наліпку «Книги» або «Одяг» — тег працює так само, тільки для браузера.</li>
+        <li><strong>Парні теги</strong> мають початок і кінець: відкриваючий <code>&lt;p&gt;</code> вмикає правило, а закриваючий <code>&lt;/p&gt;</code> (зі слешем <code>/</code>) вимикає його. Усе, що всередині, оформлюється за цим правилом.</li>
+        <li style="margin-bottom:0;"><strong>Каркас сторінки:</strong> <code>&lt;html&gt;</code> — вся сторінка; <code>&lt;head&gt;</code> — «технічна шапка» (наприклад, назва вкладки у браузері <code>&lt;title&gt;</code>); <code>&lt;body&gt;</code> — основне поле, де з’являється видимий вміст.</li>
+      </ul>
+    </div>
+
+    <h2>Мінімальні вимоги до сторінки</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Елемент</th>
+          <th>Що має бути на сторінці</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Тема</strong></td>
+          <td>Будь-яка близька тобі тема (улюблена гра, книга, фільм, вид спорту, музика чи подорож)</td>
+        </tr>
+        <tr>
+          <td><strong>Заголовок і текст</strong></td>
+          <td>Головний заголовок <code>&lt;h1&gt;</code> та 1–2 абзаци тексту <code>&lt;p&gt;</code></td>
+        </tr>
+        <tr>
+          <td><strong>Список</strong></td>
+          <td>Маркований (<code>&lt;ul&gt;</code>) або нумерований (<code>&lt;ol&gt;</code>) список із 3 пунктів (<code>&lt;li&gt;</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>Посилання</strong></td>
+          <td>Одне клікабельне посилання <code>&lt;a&gt;</code> на сайт чи статтю за твоєю темою</td>
+        </tr>
+        <tr>
+          <td><strong>Оформлення (CSS)</strong></td>
+          <td>Колір фону, змінений шрифт, внутрішні відступи (<code>padding</code>) і рамка (<code>border</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Покрокова навчальна інструкція</h2>
+    <ol>
+      <li class="step-item">
+        <strong>Крок 1. Відкрий онлайн-редактор і розберися з вікнами.</strong><br>
+        Відкрий <strong>CodePen</strong> або <strong>OneCompiler (HTML/CSS)</strong>. Зверни увагу на два поля/вкладки: у <strong>HTML</strong> ми пишемо, <em>що саме</em> буде на сторінці (текст, списки, посилання), а в <strong>CSS</strong> — <em>як воно виглядатиме</em> (кольори, шрифти, відступи, рамки). Поруч завжди є область перегляду, де одразу видно результат.
+        <div class="tip-box"><strong>Підказка:</strong> змінюй по одному елементу й одразу дивись на результат — так легше зрозуміти, який рядок коду за що відповідає.</div>
+      </li>
+
+      <li class="step-item">
+        <strong>Крок 2. Додай головний заголовок і вступний абзац.</strong><br>
+        Усередині <code>&lt;body&gt;</code> додай заголовок та короткий текст про свою тему:
+        <ul>
+          <li><code>&lt;h1&gt;...&lt;/h1&gt;</code> — <strong>головний заголовок</strong>. Це найважливіша назва на сторінці, тому браузер робить її найбільшою і жирною. Зазвичай на сторінці використовують один <code>&lt;h1&gt;</code>.</li>
+          <li><code>&lt;p&gt;...&lt;/p&gt;</code> — <strong>абзац</strong> (від англ. <em>paragraph</em>). Якщо просто написати два речення одне за одним без тегів, браузер може «зліпити» їх у суцільний рядок. Тег <code>&lt;p&gt;</code> відокремлює абзац і додає невеликий простір зверху та знизу.</li>
+        </ul>
+      </li>
+
+      <li class="step-item">
+        <strong>Крок 3. Створи список із 3 пунктів.</strong><br>
+        Коли потрібно перелічити кілька фактів, порад або причин, зручно зробити список:
+        <ul>
+          <li><code>&lt;ul&gt;...&lt;/ul&gt;</code> — <strong>маркований список</strong> (<em>unordered list</em>). Ставить перед кожним пунктом крапку/маркер. Якщо хочеш порядок за номерами <code>1, 2, 3</code>, заміни <code>&lt;ul&gt;</code> і <code>&lt;/ul&gt;</code> на <code>&lt;ol&gt;</code> і <code>&lt;/ol&gt;</code> (<em>ordered list</em>).</li>
+          <li><code>&lt;li&gt;...&lt;/li&gt;</code> — <strong>елемент списку</strong> (<em>list item</em>). Кожен окремий пункт списку обов’язково береться у власні теги <code>&lt;li&gt;...&lt;/li&gt;</code> усередині <code>&lt;ul&gt;</code> або <code>&lt;ol&gt;</code>.</li>
+        </ul>
+      </li>
+
+      <li class="step-item">
+        <strong>Крок 4. Додай клікабельне посилання.</strong><br>
+        Щоб читач міг перейти на інший сайт, використовують тег посилання:
+        <ul>
+          <li><code>&lt;a href="https://..."&gt;Текст посилання&lt;/a&gt;</code> — тег <code>&lt;a&gt;</code> (від англ. <em>anchor</em>) створює посилання.</li>
+          <li><strong>Атрибут</strong> — це додаткове уточнення всередині відкриваючого тегу у вигляді <code>назва="значення"</code>. У тегу <code>&lt;a&gt;</code> атрибут <code>href</code> вказує точну адресу сайту (краще копіювати її з адресного рядка браузера разом із <code>https://</code>), а текст між <code>&gt;</code> та <code>&lt;/a&gt;</code> — це напис, по якому можна клікнути.</li>
+        </ul>
+      </li>
+
+      <li class="step-item">
+        <strong>Крок 5. Зроби базове оформлення в CSS.</strong><br>
+        <strong>CSS</strong> працює за простим правилом: ми обираємо тег (наприклад, <code>body</code> або <code>h1</code>), ставимо фігурні дужки <code>{ ... }</code> і всередині пишемо пари <code>властивість: значення;</code> (не забуваючи крапку з комою <code>;</code> в кінці кожного рядка):
+        <ul>
+          <li><code>background-color</code> — колір фону (можна вписати назву англійською, наприклад <code>lightblue</code>, або hex-код кольору на кшталт <code>#e0f2fe</code>).</li>
+          <li><code>font-family</code> — гарнітура шрифту (наприклад, <code>Arial, sans-serif</code> або <code>Verdana, sans-serif</code>).</li>
+          <li><code>padding</code> — <strong>внутрішній відступ</strong>: відстань від тексту до внутрішньої межі рамки чи краю блоку. Завдяки ньому текст не «прилипає» до країв.</li>
+          <li><code>border</code> — <strong>рамка</strong> навколо елемента. Запис <code>2px solid #1a365d</code> означає: товщина <code>2px</code>, суцільна лінія <code>solid</code>, темно-синій колір <code>#1a365d</code>.</li>
+        </ul>
+      </li>
+
+      <li class="step-item">
+        <strong>Крок 6. Перевір роботу і збережи результат.</strong><br>
+        Перевір три речі: чи всі відкриті теги мають свою пару із <code>/</code> (крім <code>&lt;meta&gt;</code>), чи переходить посилання за адресою і чи легко читати текст на фоні. Після цього зроби скріншоти коду та готової сторінки (або збережи посилання/файл) і надішли на перевірку.
+        <div class="tip-box"><strong>Якщо щось не спрацювало:</strong> найчастіша причина — пропущена лапка <code>"</code>, загублена <code>/</code> у закриваючому тезі або пропущена <code>;</code> у CSS.</div>
+      </li>
+    </ol>
+
+    <h2>Стартовий шаблон (доповни самостійно)</h2>
+    <div class="code-label">HTML (встав у вікно HTML та заповни пропуски всередині body):</div>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Назва вкладки у браузері&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;h1&gt;Напиши тут назву своєї теми&lt;/h1&gt;
+
+  &lt;p&gt;Напиши тут 1–2 речення про те, чому ця тема тобі цікава.&lt;/p&gt;
+
+  &lt;ul&gt;
+    &lt;li&gt;Перший факт або пункт&lt;/li&gt;
+    &lt;li&gt;Другий факт або пункт&lt;/li&gt;
+    &lt;li&gt;Третій факт або пункт&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt
